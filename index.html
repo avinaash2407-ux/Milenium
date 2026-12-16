@@ -1,0 +1,213 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milenium Rebuild — Editorial Layout Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23e11d2e'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='38' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="app-chrome">
+  <div class="titlebar">
+    <span class="app-icon">M</span>
+    <span class="titlebar-title">Milenium Designer</span>
+    <span class="win-controls" aria-hidden="true">
+      <span>&#8212;</span><span>&#9723;</span><span class="close">&#10005;</span>
+    </span>
+  </div>
+
+  <nav class="menubar" id="menubar">
+    <button class="menu-btn" data-menu="system">System</button>
+    <button class="menu-btn" data-menu="actions">Actions</button>
+    <button class="menu-btn" data-menu="edit">Edit</button>
+    <button class="menu-btn" data-menu="image">Image</button>
+    <button class="menu-btn" data-menu="text">Text</button>
+    <button class="menu-btn" data-menu="item">Item</button>
+    <button class="menu-btn" data-menu="settings">Settings</button>
+    <button class="menu-btn" data-menu="display">Display</button>
+    <button class="menu-btn" data-menu="window">Window</button>
+    <button class="menu-btn" data-menu="about">About...</button>
+    <span class="menubar-fill"></span>
+  </nav>
+
+  <div class="commandbar" hidden>
+    <span class="cmd-group">
+      <button class="tool" id="undoBtn" title="Undo (Ctrl+Z)">&#8630;</button>
+      <button class="tool" id="redoBtn" title="Redo (Ctrl+Y)">&#8631;</button>
+    </span>
+    <span class="cmd-sep"></span>
+    <span class="cmd-group">
+      <button class="tool" id="zoomOutBtn" title="Zoom out">&#8722;</button>
+      <button class="tool zoom-readout" id="zoomLabel" title="Reset zoom">62%</button>
+      <button class="tool" id="zoomInBtn" title="Zoom in">+</button>
+      <button class="tool" id="zoomFitBtn" title="Fit page">Fit</button>
+    </span>
+    <span class="cmd-sep"></span>
+    <button class="tool" id="previewBtn" title="Preview (hides guides and handles)">&#9635;</button>
+    <button class="tool" id="snapBtn" title="Toggle snapping">&#9776;</button>
+    <button class="tool" id="propsBtn" title="Measurements and typography">&#9881;</button>
+    <span class="cmd-sep"></span>
+    <button class="tool" id="saveBtn" title="Download project (Ctrl+S)">&#8681;</button>
+    <button class="tool" id="openBtn" title="Open project">&#8679;</button>
+    <button class="tool primary" id="pdfBtn" title="Export PDF (Ctrl+P)">PDF</button>
+    <button class="tool" id="refBtn" title="Milenium reference library">Ref</button>
+    <button class="tool" id="helpBtn" title="Help and scope">?</button>
+    <span class="cmd-fill"></span>
+    <input id="docTitle" type="hidden" value="The Daily">
+  </div>
+  <div class="doc-tabs" id="docTabs"></div>
+</header>
+<div class="menu-popup" id="menuPopup" hidden></div>
+
+<main class="workspace">
+  <aside class="rail" id="navigator">
+    <div class="dock-caption">
+      <span class="dock-appicon">&#9636;</span>
+      <span class="dock-title" id="navTitle">The Sun Daily</span>
+      <span class="dock-user" id="navUser">(avinaash)</span>
+      <button class="dock-caret" id="navCaret" title="Publications">&#9662;</button>
+      <span class="dock-spacer"></span>
+      <button class="dock-icon" id="navPin" title="Auto hide">&#128204;</button>
+      <button class="dock-icon" id="navClose" title="Close">&#10005;</button>
+    </div>
+    <div class="nav-toolbar">
+      <button class="nav-tool" id="navPrint" title="Print page">&#128424;</button>
+      <span class="nav-fill"></span>
+      <button class="mini-btn nav-add" id="addPageBtn" title="Add a tabloid page">+</button>
+      <button class="nav-tool" id="newEditionBtn" title="New edition for today">&#128240;</button>
+      <button class="nav-tool" id="navRefresh" title="Refresh">&#10227;</button>
+      <button class="nav-tool" id="navExpand" title="Expand all">&#8862;</button>
+      <button class="nav-tool" id="navCollapse" title="Collapse all">&#8863;</button>
+      <button class="nav-tool" id="navFilter" title="Filter view">&#9662;</button>
+    </div>
+    <div class="nav-views" role="tablist">
+      <button class="nav-view v-red active" data-tab="pages" title="View by Editions">&#9638;</button>
+      <button class="nav-view v-blue" data-tab="templates" title="View by Templates">&#9637;</button>
+      <button class="nav-view v-green" data-tab="stories" title="View by Stories">&#9776;</button>
+      <button class="nav-view v-orange" data-tab="assets" title="View by Elements">&#9639;</button>
+      <button class="nav-view v-maroon" data-tab="layers" title="View by Layers">&#9641;</button>
+    </div>
+
+    <div class="rail-body">
+      <section class="panel active" id="panel-pages">
+        <div class="page-list" id="pageList"></div>
+        <div class="hint-block">Double-click a page name to rename. Drag stories or images onto the canvas to place them.</div>
+      </section>
+
+      <section class="panel" id="panel-templates">
+        <div class="panel-head">
+          <span>Templates</span>
+          <div class="panel-actions">
+            <button class="mini-btn" id="saveTemplateBtn" title="Save current page as a template">+ Save page</button>
+          </div>
+        </div>
+        <div class="template-list" id="templateList"></div>
+        <div class="hint-block">Apply a template to the current page. Templates rebuild the page from linked wire stories; undo is available.</div>
+      </section>
+
+      <section class="panel" id="panel-stories">
+        <div class="panel-head">
+          <span>Wire stories</span>
+          <div class="panel-actions">
+            <button class="mini-btn" id="newStoryBtn" title="Write a story">+ New</button>
+            <button class="mini-btn" id="importXmlBtn" title="Import Bernama XML">Import XML</button>
+            <input type="file" id="xmlFile" accept=".xml,text/xml" multiple hidden>
+          </div>
+        </div>
+        <div class="story-list" id="storyList"></div>
+        <div class="hint-block">Import Bernama XML (<code>BERNAMA_NEWS</code>) or write a story, then drag it onto a page to create a linked text frame.</div>
+      </section>
+
+      <section class="panel" id="panel-assets">
+        <div class="panel-head">
+          <span>Images</span>
+          <div class="panel-actions">
+            <button class="mini-btn" id="uploadBtn" title="Upload images">Upload</button>
+            <input type="file" id="imageFile" accept="image/*" multiple hidden>
+          </div>
+        </div>
+        <div class="asset-grid" id="assetGrid"></div>
+        <div class="hint-block">Drag an image onto the page, then adjust fit, crop and zoom in the inspector.</div>
+      </section>
+
+      <section class="panel" id="panel-layers">
+        <div class="panel-head">
+          <span>Layers</span>
+          <div class="panel-actions">
+            <button class="mini-btn" id="raiseBtn" title="Bring forward">&#8593;</button>
+            <button class="mini-btn" id="lowerBtn" title="Send backward">&#8595;</button>
+          </div>
+        </div>
+        <div class="layer-list" id="layerList"></div>
+        <div class="hint-block">Top of the list = front of the page. Use the eye and lock toggles to manage objects.</div>
+      </section>
+    </div>
+  </aside>
+
+  <section class="stage" id="stage">
+    <div class="stage-empty" id="stageEmpty" hidden>
+      <div class="stage-empty-title">No document view is open</div>
+      <div>Choose a page in the navigator, or use <b>System &rarr; Open new view</b>.</div>
+    </div>
+    <div class="ruler ruler-h" id="rulerH"></div>
+    <div class="ruler ruler-v" id="rulerV"></div>
+    <div class="canvas-scroll" id="canvasScroll">
+      <div class="canvas-wrap" id="canvasWrap">
+        <div class="page" id="page"></div>
+      </div>
+    </div>
+    <div class="page-bar" id="pageBar">
+      <button class="pb-icon" title="View by pages" data-view="pages">&#9638;</button>
+      <button class="pb-icon" title="View by plates" data-view="plates">&#9639;</button>
+      <button class="pb-icon" id="pbPrev" title="Previous page">&#9664;</button>
+      <button class="pb-icon" id="pbNext" title="Next page">&#9654;</button>
+      <span class="pb-zoom">
+        <button class="pb-step" id="pbZoomOut" title="Zoom out">&#8722;</button>
+        <input type="range" id="pbZoom" min="20" max="200" step="1" value="62" aria-label="Zoom">
+        <button class="pb-step" id="pbZoomIn" title="Zoom in">+</button>
+        <span class="pb-pct" id="pbPct">62 %</span>
+      </span>
+      <select id="pbEdition" class="pb-select" aria-label="Edition"></select>
+    </div>
+  </section>
+
+  <aside class="inspector" id="inspector" hidden>
+    <div class="insp-head">
+      <span>Measurements and typography</span>
+      <span class="insp-badge" id="inspBadge"></span>
+    </div>
+    <div class="insp-context" id="inspTitle">Page</div>
+    <div class="insp-body" id="inspectorBody"></div>
+  </aside>
+</main>
+
+<div class="messagebar" id="messageBar" hidden>Ready</div>
+
+<footer class="statusbar">
+  <span class="status-hint" id="statusHint">Press F1 for help</span>
+  <span class="status-sep"></span>
+  <span id="statusLeft">Page 1</span>
+  <span id="statusMid"></span>
+  <span id="statusServer" class="status-server">Offline</span>
+  <span id="statusSaved" class="status-saved"></span>
+  <span class="status-right">
+    <button class="status-icon" id="statusMessages" title="Messages">&#9993;</button>
+    <button class="status-icon" id="statusHelpIcon" title="Help">?</button>
+    <span class="divider"></span>
+    <span class="app-version">7.0.0.16</span>
+  </span>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<div id="printRoot"></div>
+
+<script src="data/reference-data.js?v=4"></script>
+<script src="src/state.js"></script>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

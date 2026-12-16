@@ -1,0 +1,66 @@
+﻿{
+  "product": "Milenium Rebuild",
+  "version": "1.1.3",
+  "milestone": "R75",
+  "status": "frozen",
+  "date": "2026-12-04",
+  "platform": "win32-x64",
+  "electron": "45.4.1",
+  "electronBuilder": "26.18.0",
+  "artifacts": [
+    {
+      "kind": "installer",
+      "name": "Milenium Rebuild Setup 1.1.3.exe",
+      "path": "desktop/dist/Milenium Rebuild Setup 1.1.3.exe",
+      "bytes": 130900831,
+      "sha256": "2B7E30D281DDC9DD41D6BE428FB304AF892FA8D81CC05B55F25DFD38E1BBBCD5",
+      "signed": false
+    },
+    {
+      "kind": "portable",
+      "name": "Milenium Rebuild Portable 1.1.3.exe",
+      "path": "desktop/dist/Milenium Rebuild Portable 1.1.3.exe",
+      "bytes": 118322936,
+      "sha256": "AC96A520888FCF83C5EAAAEA70564DB22E50F54345CF7B0AF55DA431B0116EC3",
+      "signed": false
+    },
+    {
+      "kind": "unpacked",
+      "name": "win-unpacked/Milenium Rebuild.exe",
+      "path": "desktop/dist/win-unpacked/Milenium Rebuild.exe",
+      "bytes": 249978368,
+      "sha256": "C255A8BCBC803F5C355BB5152871FEF8F3953B89EAC687FA200C96974F62FC65",
+      "signed": false
+    }
+  ],
+  "releaseBundle": {
+    "path": "release/Milenium-Rebuild-1.1.3-win64.zip",
+    "bytes": 249249850,
+    "sha256": "D3C56FF56A4B36AFA03AB16F953496F9AD0BE7FFDA41E1DCE184493032EA46C0"
+  },
+  "tests": {
+    "nodeChecks": 406,
+    "browserChecks": 100,
+    "consoleErrors": 0
+  },
+  "source": {
+    "files": 61,
+    "lines": 15837,
+    "nodeTestModules": 36,
+    "documentationFiles": 152,
+    "screenshots": 33
+  },
+  "limits": [
+    "PDF/X, OutputIntent and ICC output profiles are not implemented",
+    "DeviceN multi-ink is not implemented",
+    "EPS is structurally verified only",
+    "No CTP/RIP or printed-sheet validation",
+    "No production Oracle schema or server workflow",
+    "Binaries are unsigned",
+    "No auto-update channel"
+  ]
+}
+
+
+
+
